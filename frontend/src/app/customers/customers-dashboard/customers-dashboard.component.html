@@ -1,0 +1,56 @@
+<body>
+  <div>
+    <div class="wave"></div>
+    <div class="wave"></div>
+    <div class="wave"></div>
+  </div>
+
+  <!-- gestione preventivi -->
+  <div class="app-container" id="preventive-container" style="display: none;">
+    <div class="dashboard-container">
+      <app-preventive-dashboard></app-preventive-dashboard>
+    </div>
+  </div>
+
+
+  <div class="container" id="login-container">
+    <form (keyup)="onKeyUp($event)">
+      <div class="box">
+      <div class="box-login" id="login">
+          <div class="top-header">
+              <h3>Benvenuto su IMMOBILIA.RE!</h3>
+              <small>Felici di rivederti, da qui puoi accedere alla tua area personale</small>
+          </div>
+          <div class="input-group">
+              <div class="input-field">
+                  <input type="text" class="input-box" id="logUsername" required>
+                  <label for="logUsername">Nome Utente</label>
+              </div>
+              <div class="input-field">
+                  <input type="password" class="input-box"  id="logPassword" required>
+                  <label for="logPassword">Password</label>
+                  <div class="eye-area">
+                  <button type="button" class="eye-box" aria-label="Mostra o nascondi password" (click)="myLogPassword()">
+                    <i class="fa-regular fa-eye" id="eye"></i>
+                    <i class="fa-regular fa-eye-slash" id="eye-slash"></i>
+                  </button>
+                </div>
+                </div>
+                <div class="remember">
+                  <input type="checkbox" id="formCheck" class="check">
+                  <label for="formCheck">Ricordami🤗  </label>
+                </div>
+                <div class="input-field">
+                  <input type="submit" class="input-submit" value="Entra" required (click)="login()">
+                </div>
+                <div class="forgot">
+                  <a href="home">Dimenticato la password?</a>
+                </div>
+
+        </div>
+        </div>
+
+      </div>
+    </form>
+  </div>
+</body>

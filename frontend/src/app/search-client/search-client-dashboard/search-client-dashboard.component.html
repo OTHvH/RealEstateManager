@@ -1,0 +1,132 @@
+<body>
+  <div>
+    <div class="wave"></div>
+    <div class="wave"></div>
+    <div class="wave"></div>
+  </div>
+
+  <!-- ricerca generale immobili -->
+<div class="wrap">
+  <form (keyup)="onKeyUp($event)">
+    <h2>Ricerca globale: </h2>
+      <div class="search">
+        <input type="text" class="searchTerm" placeholder="Cerca Qui?" #searchInput>
+      <button type="submit" class="searchButton" (click)="searchClient(searchInput.value)"><mat-icon>search</mat-icon></button>
+    </div>
+  </form>
+</div>
+
+
+<!-- Ricerca per campo -->
+<div class="search-form">
+  <h2>Ricerca specifica:</h2>
+  <form (submit)="formSearch()">
+    <div class="cont">
+      <div class="form-group">
+        <label for="id">ID Cliente:</label>
+        <input type="text" class="form-control" id="fiscalCode" name="fiscalCode" [(ngModel)]="searchForm.fiscalCode">
+      </div>
+      <div class="form-group">
+        <label for="name">Nome:</label>
+        <input type="text" class="form-control" id="name" name="name" [(ngModel)]="searchForm.name">
+      </div>
+    </div>
+
+    <div class="cont">
+      <div class="form-group">
+        <label for="surname">Cognome:</label>
+        <input type="text" class="form-control" id="surname" name="surname" [(ngModel)]="searchForm.surname">
+      </div>
+      <div class="form-group">
+        <label for="number">Numero:</label>
+        <input type="text" class="form-control" id="number" name="number" [(ngModel)]="searchForm.number">
+      </div>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Cerca</button>
+    <div> <hr> </div>
+    <button type="submit" class="btn btn-primary" (click)="toggleAddMode()" >Aggiungi Cliente</button>
+  </form>
+</div>
+
+  <!-- Edit form -->
+  <div class="edit-form" *ngIf="editMode">
+    <h2>Modifica Cliente:</h2>
+    <form (submit)="updateClient()">
+      <div class="form-group">
+        <label for="edit-fiscalCode">Codice Fiscale:</label>
+        <input type="text" class="form-control" id="edit-fiscalCode" name="edit-fiscalCode" [(ngModel)]="editForm.fiscalCode" readonly>
+      </div>
+      <div class="form-group">
+        <label for="edit-name">Nome:</label>
+        <input type="text" class="form-control" id="edit-name" name="edit-name" [(ngModel)]="editForm.name">
+      </div>
+      <div class="form-group">
+        <label for="edit-surname">Cognome:</label>
+        <input type="text" class="form-control" id="edit-surname" name="edit-surname" [(ngModel)]="editForm.surname">
+      </div>
+      <div class="form-group">
+        <label for="edit-number">Numero:</label>
+        <input type="text" class="form-control" id="edit-number" name="edit-number" [(ngModel)]="editForm.number">
+      </div>
+      <div><button type="submit" class="btn btn-primary">Aggiorna</button></div>
+    </form>
+  </div>
+
+
+  <!-- Add form -->
+  <div class="add-form" *ngIf="addMode">
+    <h2>Modifica Cliente:</h2>
+    <form (submit)="addClient()">
+      <div class="form-group">
+        <label for="add-fiscalCode">Codice Fiscale:</label>
+        <input type="text" class="form-control" id="add-fiscalCode" name="add-fiscalCode" [(ngModel)]="addForm.fiscalCode">
+      </div>
+      <div class="form-group">
+        <label for="add-name">Nome:</label>
+        <input type="text" class="form-control" id="add-name" name="add-name" [(ngModel)]="addForm.name">
+      </div>
+      <div class="form-group">
+        <label for="add-surname">Cognome:</label>
+        <input type="text" class="form-control" id="add-surname" name="add-surname" [(ngModel)]="addForm.surname">
+      </div>
+      <div class="form-group">
+        <label for="add-number">Numero:</label>
+        <input type="text" class="form-control" id="add-number" name="add-number" [(ngModel)]="addForm.number">
+      </div>
+      <div><button type="submit" class="btn btn-primary">Aggiungi</button></div>
+    </form>
+  </div>
+
+
+<!-- tabella -->
+<div *ngIf="clients$ | async as clients" class="table-wrapper">
+  <table class="fl-table">
+    <thead>
+      <tr>
+        <th>Codice Fiscale</th>
+        <th>Nome</th>
+        <th>Cognome</th>
+        <th>Numero</th>
+        <th>Cancella</th>
+        <th>Modifica</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let client of clients">
+        <td>{{ client.fiscalCode }}</td>
+        <td>{{ client.name }}</td>
+        <td>{{ client.surname }}</td>
+        <td>{{ client.number }}</td>
+        <td>
+          <button type="button" class="btn btn-primary" (click)="deleteCliente(client)"><mat-icon>delete</mat-icon></button>
+        </td>
+        <td>
+          <button type="button" class="btn btn-primary" (click)="editClient(client)"><mat-icon>edit</mat-icon></button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+</body>

@@ -1,0 +1,51 @@
+<mat-sidenav-container class="sidenav-container">
+  <mat-sidenav
+    #drawer
+    class="sidenav"
+    fixedInViewport
+    [attr.role]="(isHandset$ | async) ? 'dialog' : 'navigation'"
+    [mode]="(isHandset$ | async) ? 'over' : 'side'"
+    [opened]="(isHandset$ | async) === true"
+  >
+    <mat-toolbar (click)="drawer.toggle()"><mat-icon>close</mat-icon></mat-toolbar>
+    <mat-nav-list (click)="drawer.toggle()">
+      <a mat-list-item routerLink="/home"><mat-icon>house</mat-icon>Home</a>
+      <a mat-list-item routerLink="/search-bar"><mat-icon>real_estate_agent</mat-icon>Archivio Immobili</a>
+      <a mat-list-item routerLink="/search-client"><mat-icon>group</mat-icon>Archivio Clienti</a>
+      <a mat-list-item routerLink="/customers"><mat-icon>manage_accounts</mat-icon>Creazione Preventivi</a>
+      <a mat-list-item routerLink="/see-preventive"><mat-icon>book</mat-icon>Gestione Preventivi</a>
+    </mat-nav-list>
+  </mat-sidenav>
+
+  <!-- https://jossef.github.io/material-design-icons-iconfont/ for icons-->
+  <!-- contenuto -->
+  <mat-sidenav-content>
+    <mat-toolbar color="secondary">
+      @if (isHandset$ | async) {
+      <button
+        type="button"
+        aria-label="Toggle sidenav"
+        mat-icon-button
+        (click)="drawer.toggle()"
+      >
+        <mat-icon aria-label="Side nav toggle icon">menu</mat-icon>
+      </button>
+      }
+      <button mat-flat-button (click)="drawer.toggle()">
+        <mat-icon>menu</mat-icon>Menu
+      </button>
+      <nav>
+        <ul>
+            <li><a routerLink="/home">IMMOBILIA.RE</a></li>
+            <li><a routerLink="/customers">Preventivi</a></li>
+            <li><a routerLink="/search-bar">Ricerca Immobili</a></li>
+            <li><a routerLink="/search-client">Ricerca Clienti</a></li>
+            <li><a routerLink="/see-preventive">Gestione Preventivi</a></li>
+            <!-- <li><a href="#">FAQ</a></li> -->
+        </ul>
+      </nav>
+    </mat-toolbar>
+    <!-- Add Content Here -->
+    <router-outlet></router-outlet>
+  </mat-sidenav-content>
+</mat-sidenav-container>

@@ -1,0 +1,92 @@
+<div class="container">
+
+  <div class="row justify-content-center mt-5">
+    <div class="col-md-8">
+      <div class="card">
+        <div class="card-header">
+          <h2>Aggiungi Nuovo Preventivo</h2>
+        </div>
+        <div class="card-body">
+          <form #preventiveForm (ngSubmit)="onSubmit()" (keyup)="onKeyUp($event)">
+            <div class="form-group">
+              <label for="n_rooms">Numero di Stanze:</label>
+              <input type="number" id="n_rooms" placeholder="n" name="n_rooms" class="form-control" [(ngModel)]="preventiveCriteria.n_rooms" required>
+            </div>
+
+            <div class="form-group">
+              <label for="sup">Superficie:</label>
+              <input type="number" id="sup" placeholder="m²" name="sup" class="form-control" [(ngModel)]="preventiveCriteria.sup" required>
+            </div>
+
+            <div class="form-group">
+              <label for="age">Età:</label>
+              <input type="number" id="age" placeholder="anni" name="age" class="form-control" [(ngModel)]="preventiveCriteria.age" required>
+            </div>
+
+            <div class="form-group">
+              <label for="range">Range costo:</label>
+              <input type="number" id="range" placeholder="€"name="range" class="form-control" [(ngModel)]="preventiveCriteria.range" required>
+            </div>
+
+            <button type="button" class="btn btn-primary" (click)="sendPreventiveRequest(preventiveCriteria)">Cerca Immobili</button>
+            <button type="button" class="btn btn-warning" (click)="cancelUpdate()">Cancella Campi</button>
+            <button type="button" class="btn btn-danger" (click)="deleteAllPreventives()">Reset Ricerca</button>
+
+            <div class="form-group">
+              <div> <hr> </div>
+              <label for="fiscalCode">Codice Fiscale:</label>
+              <input type="text" id="fiscalCode" name="fiscalCode" placeholder="Inserire il Codice Fiscale ..." [(ngModel)]="fiscalCode" class="form-control" required>
+
+            </div>
+            <button type="button" class="btn btn-success" (click)="preventiveSaving()">Memorizza Preventivo</button>
+            <button type="button" class="btn btn-primary" (click)="openTabellaClienti()">Vedi Clienti</button>
+            <button type="button" class="btn btn-success" (click)="openClientListPopup()">lista Clienti</button>
+
+            <!-- popup clienti -->
+            <div class="popup-overlay" *ngIf="showClientListPopup" (click)="closeClientListPopup()"></div>
+            <div class="popup" *ngIf="showClientListPopup">
+              <div class="popup-content">
+                <h3>Lista Clienti</h3>
+                <ul class="list-group">
+                  <li *ngFor="let client of clients" (click)="selectClient(client)" class="list-group-item">
+                    {{ client.fiscalCode }} - {{ client.name }} - {{ client.surname }}
+                  </li>
+                </ul>
+                <button type="button" class="btn btn-secondary" (click)="closeClientListPopup()">Chiudi</button>
+              </div>
+            </div>
+
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="row justify-content-center mt-5">
+      <div class="col-md-8">
+        <div class="card-header">
+          <h2>Immobili: ({{ numResults }} risultati trovati) </h2>
+        </div>
+        <div class="card" *ngFor="let result of preventiveResults; let i = index" >
+          <div class="card-body">
+            <ul class="list-group">
+              <li class="list-group-item">
+                <span><strong>Numero di Stanze:</strong> {{ result.n_rooms }}</span><br>
+                <span><strong>Superficie:</strong> {{ result.sup }} m²</span><br>
+                <span><strong>Età:</strong> {{ result.age }} anni</span><br>
+                <span><strong>Costo:</strong> {{ result.y_cost }} €</span><br>
+                <div class="checkbox-wrapper-5">
+                  <div class="check">
+                    <input type="checkbox" [(ngModel)]="result.selected" id="check-5-{{ i }}">
+                    <label for="check-5-{{ i }}"></label>
+                  </div>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+

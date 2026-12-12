@@ -1,0 +1,66 @@
+<body>
+  <div>
+    <div class="wave"></div>
+    <div class="wave"></div>
+    <div class="wave"></div>
+  </div>
+
+  <!-- Ricerca globale -->
+  <div class="wrap">
+    <h2>Ricerca globale:</h2>
+    <div class="search">
+      <input type="text" class="searchTerm" placeholder="Cerca Qui?" #searchInput (keyup)="onKeyUp($event)">
+      <button type="submit" class="searchButton" (click)="searchPreventive(searchInput.value)">
+        <mat-icon>search</mat-icon>
+      </button>
+    </div>
+  </div>
+
+<button type="button" class="btn btn-danger" (click)="deleteAllPreventives()">Elimina Tutti i Preventivi</button>
+<!-- Tabella Preventivi -->
+<div *ngIf="preventives$ | async as preventives" class="table-wrapper">
+  <h2>Preventivi Trovati:</h2>
+  <table class="fl-table">
+    <thead>
+      <tr>
+        <th>Codice Fiscale</th>
+        <th>Data Creazione</th>
+        <th>ID Immobili</th>
+        <th>PDF</th>
+        <th>Cancella</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let preventive of preventives">
+        <td>
+            <button class="btn btn-lol">
+              <a [href]="'http://localhost:4200/search-client?fiscalCode='+preventive.id.fiscalCode">{{ preventive.id.fiscalCode }}</a>
+            </button>
+        </td>
+        <td>{{ preventive.id.date }}</td>
+        <td>
+          <ng-container *ngFor="let code of getFilteredRealEstateCodes(preventive.real_Estate_codes); let i = index">
+            <button class="btn btn-lol">
+              <a [href]="'http://localhost:4200/search-bar?id=' + code.trim()" color="white">{{ code.trim() }}</a>
+            </button>
+            <span *ngIf="i < getFilteredRealEstateCodes(preventive.real_Estate_codes).length - 1"> ◉ </span>
+          </ng-container>
+        </td>
+        <td>
+          <button type="button" class="btn btn-danger" aria-label="Scarica PDF" (click)="generatePDF(preventive)">
+          <mat-icon>download</mat-icon>
+          </button>
+
+        </td>
+        <td>
+          <button type="button" class="btn btn-danger" aria-label="Elimina preventivo" (click)="deletePreventivo(preventive)">
+            <mat-icon>delete</mat-icon>
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+
+

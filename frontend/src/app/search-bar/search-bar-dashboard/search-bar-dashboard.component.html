@@ -1,0 +1,162 @@
+<body>
+  <div>
+    <div class="wave"></div>
+    <div class="wave"></div>
+    <div class="wave"></div>
+  </div>
+  <!-- ricerca generale immobili -->
+  <div class="wrap">
+    <form (keyup)="onKeyUp($event)">
+      <h2>Ricerca globale: </h2>
+      <div class="search">
+        <input type="text" class="searchTerm" placeholder="Cerca Qui?" #searchInput >
+        <button type="submit" class="searchButton" (click)="searchRealEstate(searchInput.value)"><mat-icon>search</mat-icon></button>
+      </div>
+    </form>
+  </div>
+
+  <!-- ricera per campo -->
+  <div class="search-form">
+    <h2>Ricerca specifica: </h2>
+    <form (submit)="formSearch()" (keyup)="onKeyUp2($event)">
+      <div class="cont">
+        <div class="form-group">
+          <label for="id">ID Casa:</label>
+          <input type="text" class="form-control" id="id" name="id" [(ngModel)]="searchForm.id">
+        </div>
+        <div class="form-group">
+          <label for="sup">Superficie:</label>
+          <input type="text" class="form-control" id="sup" name="sup" [(ngModel)]="searchForm.sup">
+        </div>
+      </div>
+
+      <div class="cont">
+        <div class="form-group">
+          <label for="age">Età:</label>
+          <input type="text" class="form-control" id="age" name="age" [(ngModel)]="searchForm.age">
+        </div>
+        <div class="form-group">
+          <label for="n_rooms">Numero di Stanze:</label>
+          <input type="text" class="form-control" id="n_rooms" name="n_rooms" [(ngModel)]="searchForm.n_rooms">
+        </div>
+      </div>
+
+      <div class="cont">
+        <div class="form-group">
+          <label for="y_cost">Costo:</label>
+          <input type="text" class="form-control" id="y_cost" name="y_cost" [(ngModel)]="searchForm.y_cost">
+        </div>
+        <div class="form-group">
+          <label for="year">Anno:</label>
+          <input type="text" class="form-control" id="year" name="year" [(ngModel)]="searchForm.year">
+        </div>
+      </div>
+
+      <button type="submit" class="btn btn-primary">Cerca</button>
+      <div> <hr> </div>
+      <button type="submit" class="btn btn-primary" (click)="toggleAddMode()" >Aggiungi Immobile</button>
+    </form>
+  </div>
+
+
+
+    <!-- form modifica -->
+  <div class="edit-form" *ngIf="editMode">
+    <h2>Modifica Immobile:</h2>
+    <form (submit)="updateRealEstate()">
+      <div class="form-group">
+        <label for="edit-id">ID Casa:</label>
+        <input type="text" class="form-control" id="edit-id" name="edit-id" [(ngModel)]="editForm.id" readonly>
+      </div>
+      <div class="form-group">
+        <label for="edit-sup">Superficie:</label>
+        <input type="text" class="form-control" id="edit-sup" name="edit-sup" [(ngModel)]="editForm.sup">
+      </div>
+      <div class="form-group">
+        <label for="edit-age">Età:</label>
+        <input type="text" class="form-control" id="edit-age" name="edit-age" [(ngModel)]="editForm.age">
+      </div>
+      <div class="form-group">
+        <label for="edit-n_rooms">Numero di Stanze:</label>
+        <input type="text" class="form-control" id="edit-n_rooms" name="edit-n_rooms" [(ngModel)]="editForm.n_rooms">
+      </div>
+      <div class="form-group">
+        <label for="edit-y_cost">Costo:</label>
+        <input type="text" class="form-control" id="edit-y_cost" name="edit-y_cost" [(ngModel)]="editForm.y_cost">
+      </div>
+      <div class="form-group">
+        <label for="edit-year">Anno:</label>
+        <input type="text" class="form-control" id="edit-year" name="edit-year" [(ngModel)]="editForm.year">
+      </div>
+      <div><button type="submit" class="btn btn-primary" >Aggiorna</button></div>
+    </form>
+  </div>
+
+
+  <!-- Add real estate form -->
+  <div class="add-form" *ngIf="addMode">
+    <h2>Aggiungi Immobile:</h2>
+    <form (submit)="addRealEstate()">
+      <div class="form-group">
+        <label for="add-sup">Superficie:</label>
+        <input type="text" class="form-control" id="add-sup" name="add-sup" [(ngModel)]="addForm.sup">
+      </div>
+      <div class="form-group">
+        <label for="add-age">Età:</label>
+        <input type="text" class="form-control" id="add-age" name="add-age" [(ngModel)]="addForm.age">
+      </div>
+      <div class="form-group">
+        <label for="add-n_rooms">Numero di Stanze:</label>
+        <input type="text" class="form-control" id="add-n_rooms" name="add-n_rooms" [(ngModel)]="addForm.n_rooms">
+      </div>
+      <div class="form-group">
+        <label for="add-y_cost">Costo:</label>
+        <input type="text" class="form-control" id="add-y_cost" name="add-y_cost" [(ngModel)]="addForm.y_cost">
+      </div>
+      <div class="form-group">
+        <label for="add-year">Anno:</label>
+        <input type="text" class="form-control" id="add-year" name="add-year" [(ngModel)]="addForm.year">
+      </div>
+      <div><button type="submit" class="btn btn-primary">Aggiungi</button></div>
+    </form>
+  </div>
+
+
+
+
+  <!-- tabella Case  display = none -->
+  <!-- id, sup, age, n_rooms, y_cost, year -->
+  <div *ngIf="realEstate$ | async as realEstates" class="table-wrapper">
+    <h2>Immobili Trovati: </h2>
+    <table class="fl-table">
+      <thead>
+        <tr>
+          <th>ID casa</th>
+          <th>Superfice</th>
+          <th>Età</th>
+          <th>Numero Di Stanze</th>
+          <th>Costo</th>
+          <th>Anno</th>
+          <th>Cancella</th>
+          <th>Modifica</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let realEstate of realEstates">
+          <td>{{ realEstate.id }}</td>
+          <td>{{ realEstate.sup }}</td>
+          <td>{{ realEstate.age }}</td>
+          <td>{{ realEstate.n_rooms }}</td>
+          <td>{{ realEstate.y_cost }}</td>
+          <td>{{ realEstate.year }}</td>
+          <td>
+            <button type="button" class="btn btn-primary" (click)="deleteRealEstate(realEstate)"><mat-icon>delete</mat-icon></button>
+          </td>
+          <td>
+            <button type="button" class="btn btn-primary" (click)="editRealEstate(realEstate)"><mat-icon>edit</mat-icon></button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</body>
